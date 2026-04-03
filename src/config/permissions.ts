@@ -1,0 +1,483 @@
+/**
+ * Permissions Configuration
+ * 
+ * Defines all available permissions in the system grouped by feature module.
+ * Permissions are assigned to roles and can be checked for fine-grained access control.
+ */
+
+export const PERMISSIONS = {
+  // User Management
+  USERS_VIEW: 'users.view',
+  USERS_CREATE: 'users.create',
+  USERS_UPDATE: 'users.update',
+  USERS_DELETE: 'users.delete',
+  USERS_MANAGE_ROLES: 'users.manage_roles',
+  USERS_IMPORT: 'users.import',
+  USERS_EXPORT: 'users.export',
+
+  // Society Management
+  SOCIETY_VIEW: 'society.view',
+  SOCIETY_CREATE: 'society.create',
+  SOCIETY_UPDATE: 'society.update',
+  SOCIETY_DELETE: 'society.delete',
+  SOCIETY_MANAGE_BUILDINGS: 'society.manage_buildings',
+  SOCIETY_MANAGE_UNITS: 'society.manage_units',
+
+  // Billing & Payments
+  BILLING_VIEW_ALL: 'billing.view_all',
+  BILLING_VIEW_OWN: 'billing.view_own',
+  BILLING_CREATE: 'billing.create',
+  BILLING_UPDATE: 'billing.update',
+  BILLING_DELETE: 'billing.delete',
+  BILLING_GENERATE: 'billing.generate',
+  BILLING_APPROVE_PAYMENT: 'billing.approve_payment',
+  BILLING_VIEW_LEDGER: 'billing.view_ledger',
+
+  // Payments
+  PAYMENT_MAKE: 'payment.make',
+  PAYMENT_VIEW_ALL: 'payment.view_all',
+  PAYMENT_VIEW_OWN: 'payment.view_own',
+  PAYMENT_REFUND: 'payment.refund',
+
+  // Complaints
+  COMPLAINTS_VIEW_ALL: 'complaints.view_all',
+  COMPLAINTS_VIEW_OWN: 'complaints.view_own',
+  COMPLAINTS_CREATE: 'complaints.create',
+  COMPLAINTS_UPDATE: 'complaints.update',
+  COMPLAINTS_DELETE: 'complaints.delete',
+  COMPLAINTS_ASSIGN: 'complaints.assign',
+  COMPLAINTS_RESOLVE: 'complaints.resolve',
+  COMPLAINTS_VIEW_INTERNAL: 'complaints.view_internal',
+
+  // Visitors & Security
+  VISITORS_VIEW: 'visitors.view',
+  VISITORS_CREATE: 'visitors.create',
+  VISITORS_CHECKOUT: 'visitors.checkout',
+  VISITORS_PRE_APPROVE: 'visitors.pre_approve',
+  VISITORS_MANAGE_ALL: 'visitors.manage_all',
+
+  // Deliveries
+  DELIVERIES_VIEW: 'deliveries.view',
+  DELIVERIES_CREATE: 'deliveries.create',
+  DELIVERIES_UPDATE: 'deliveries.update',
+
+  // Announcements
+  ANNOUNCEMENTS_VIEW: 'announcements.view',
+  ANNOUNCEMENTS_CREATE: 'announcements.create',
+  ANNOUNCEMENTS_UPDATE: 'announcements.update',
+  ANNOUNCEMENTS_DELETE: 'announcements.delete',
+  ANNOUNCEMENTS_PUBLISH: 'announcements.publish',
+
+  // Vendors
+  VENDORS_VIEW: 'vendors.view',
+  VENDORS_CREATE: 'vendors.create',
+  VENDORS_UPDATE: 'vendors.update',
+  VENDORS_DELETE: 'vendors.delete',
+  VENDORS_MANAGE_CONTRACTS: 'vendors.manage_contracts',
+  VENDORS_RATE: 'vendors.rate',
+
+  // Expenses
+  EXPENSES_VIEW: 'expenses.view',
+  EXPENSES_CREATE: 'expenses.create',
+  EXPENSES_UPDATE: 'expenses.update',
+  EXPENSES_DELETE: 'expenses.delete',
+  EXPENSES_APPROVE: 'expenses.approve',
+
+  // Reports
+  REPORTS_VIEW_FINANCIAL: 'reports.view_financial',
+  REPORTS_VIEW_OPERATIONAL: 'reports.view_operational',
+  REPORTS_VIEW_ANALYTICS: 'reports.view_analytics',
+  REPORTS_EXPORT: 'reports.export',
+
+  // Settings & Configuration
+  SETTINGS_VIEW: 'settings.view',
+  SETTINGS_UPDATE: 'settings.update',
+  SETTINGS_MANAGE_ROLES: 'settings.manage_roles',
+  SETTINGS_MANAGE_PERMISSIONS: 'settings.manage_permissions',
+
+  // Audit & Security
+  AUDIT_VIEW_LOGS: 'audit.view_logs',
+  AUDIT_VIEW_LOGIN_HISTORY: 'audit.view_login_history',
+} as const;
+
+export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+
+/**
+ * Role to Permissions Mapping
+ * Defines which permissions each role has
+ */
+export const ROLE_PERMISSIONS: Record<string, PermissionKey[]> = {
+  SuperAdmin: [
+    // Full system access - all permissions
+    ...Object.values(PERMISSIONS),
+  ],
+
+  SocietyAdmin: [
+    // User Management
+    PERMISSIONS.USERS_VIEW,
+    PERMISSIONS.USERS_CREATE,
+    PERMISSIONS.USERS_UPDATE,
+    PERMISSIONS.USERS_DELETE,
+    PERMISSIONS.USERS_MANAGE_ROLES,
+    PERMISSIONS.USERS_IMPORT,
+    PERMISSIONS.USERS_EXPORT,
+
+    // Society Management
+    PERMISSIONS.SOCIETY_VIEW,
+    PERMISSIONS.SOCIETY_UPDATE,
+    PERMISSIONS.SOCIETY_MANAGE_BUILDINGS,
+    PERMISSIONS.SOCIETY_MANAGE_UNITS,
+
+    // Billing
+    PERMISSIONS.BILLING_VIEW_ALL,
+    PERMISSIONS.BILLING_CREATE,
+    PERMISSIONS.BILLING_UPDATE,
+    PERMISSIONS.BILLING_DELETE,
+    PERMISSIONS.BILLING_GENERATE,
+    PERMISSIONS.BILLING_APPROVE_PAYMENT,
+    PERMISSIONS.BILLING_VIEW_LEDGER,
+
+    // Payments
+    PERMISSIONS.PAYMENT_VIEW_ALL,
+    PERMISSIONS.PAYMENT_REFUND,
+
+    // Complaints
+    PERMISSIONS.COMPLAINTS_VIEW_ALL,
+    PERMISSIONS.COMPLAINTS_CREATE,
+    PERMISSIONS.COMPLAINTS_UPDATE,
+    PERMISSIONS.COMPLAINTS_ASSIGN,
+    PERMISSIONS.COMPLAINTS_RESOLVE,
+    PERMISSIONS.COMPLAINTS_VIEW_INTERNAL,
+
+    // Visitors
+    PERMISSIONS.VISITORS_VIEW,
+    PERMISSIONS.VISITORS_MANAGE_ALL,
+
+    // Deliveries
+    PERMISSIONS.DELIVERIES_VIEW,
+    PERMISSIONS.DELIVERIES_UPDATE,
+
+    // Announcements
+    PERMISSIONS.ANNOUNCEMENTS_VIEW,
+    PERMISSIONS.ANNOUNCEMENTS_CREATE,
+    PERMISSIONS.ANNOUNCEMENTS_UPDATE,
+    PERMISSIONS.ANNOUNCEMENTS_DELETE,
+    PERMISSIONS.ANNOUNCEMENTS_PUBLISH,
+
+    // Vendors
+    PERMISSIONS.VENDORS_VIEW,
+    PERMISSIONS.VENDORS_CREATE,
+    PERMISSIONS.VENDORS_UPDATE,
+    PERMISSIONS.VENDORS_DELETE,
+    PERMISSIONS.VENDORS_MANAGE_CONTRACTS,
+
+    // Expenses
+    PERMISSIONS.EXPENSES_VIEW,
+    PERMISSIONS.EXPENSES_CREATE,
+    PERMISSIONS.EXPENSES_UPDATE,
+    PERMISSIONS.EXPENSES_DELETE,
+    PERMISSIONS.EXPENSES_APPROVE,
+
+    // Reports
+    PERMISSIONS.REPORTS_VIEW_FINANCIAL,
+    PERMISSIONS.REPORTS_VIEW_OPERATIONAL,
+    PERMISSIONS.REPORTS_VIEW_ANALYTICS,
+    PERMISSIONS.REPORTS_EXPORT,
+
+    // Settings
+    PERMISSIONS.SETTINGS_VIEW,
+    PERMISSIONS.SETTINGS_UPDATE,
+    PERMISSIONS.SETTINGS_MANAGE_ROLES,
+
+    // Audit
+    PERMISSIONS.AUDIT_VIEW_LOGS,
+    PERMISSIONS.AUDIT_VIEW_LOGIN_HISTORY,
+  ],
+
+  Resident: [
+    // Billing
+    PERMISSIONS.BILLING_VIEW_OWN,
+    PERMISSIONS.BILLING_VIEW_LEDGER,
+
+    // Payments
+    PERMISSIONS.PAYMENT_MAKE,
+    PERMISSIONS.PAYMENT_VIEW_OWN,
+
+    // Complaints
+    PERMISSIONS.COMPLAINTS_VIEW_OWN,
+    PERMISSIONS.COMPLAINTS_CREATE,
+    PERMISSIONS.COMPLAINTS_UPDATE,
+
+    // Visitors
+    PERMISSIONS.VISITORS_PRE_APPROVE,
+    PERMISSIONS.VISITORS_VIEW,
+
+    // Announcements
+    PERMISSIONS.ANNOUNCEMENTS_VIEW,
+
+    // Vendors (rating only)
+    PERMISSIONS.VENDORS_RATE,
+
+    // Audit (own history)
+    PERMISSIONS.AUDIT_VIEW_LOGIN_HISTORY,
+  ],
+
+  SecurityGuard: [
+    // Visitors
+    PERMISSIONS.VISITORS_VIEW,
+    PERMISSIONS.VISITORS_CREATE,
+    PERMISSIONS.VISITORS_CHECKOUT,
+
+    // Deliveries
+    PERMISSIONS.DELIVERIES_VIEW,
+    PERMISSIONS.DELIVERIES_CREATE,
+    PERMISSIONS.DELIVERIES_UPDATE,
+
+    // Announcements
+    PERMISSIONS.ANNOUNCEMENTS_VIEW,
+
+    // Audit
+    PERMISSIONS.AUDIT_VIEW_LOGIN_HISTORY,
+  ],
+
+  Accountant: [
+    // Billing (full access)
+    PERMISSIONS.BILLING_VIEW_ALL,
+    PERMISSIONS.BILLING_CREATE,
+    PERMISSIONS.BILLING_UPDATE,
+    PERMISSIONS.BILLING_GENERATE,
+    PERMISSIONS.BILLING_APPROVE_PAYMENT,
+    PERMISSIONS.BILLING_VIEW_LEDGER,
+
+    // Payments
+    PERMISSIONS.PAYMENT_VIEW_ALL,
+
+    // Expenses
+    PERMISSIONS.EXPENSES_VIEW,
+    PERMISSIONS.EXPENSES_CREATE,
+    PERMISSIONS.EXPENSES_UPDATE,
+    PERMISSIONS.EXPENSES_APPROVE,
+
+    // Vendors (financial view)
+    PERMISSIONS.VENDORS_VIEW,
+
+    // Reports
+    PERMISSIONS.REPORTS_VIEW_FINANCIAL,
+    PERMISSIONS.REPORTS_EXPORT,
+
+    // Announcements
+    PERMISSIONS.ANNOUNCEMENTS_VIEW,
+
+    // Audit
+    PERMISSIONS.AUDIT_VIEW_LOGIN_HISTORY,
+  ],
+
+  MaintenanceStaff: [
+    // Complaints
+    PERMISSIONS.COMPLAINTS_VIEW_ALL,
+    PERMISSIONS.COMPLAINTS_UPDATE,
+    PERMISSIONS.COMPLAINTS_RESOLVE,
+
+    // Vendors
+    PERMISSIONS.VENDORS_VIEW,
+
+    // Announcements
+    PERMISSIONS.ANNOUNCEMENTS_VIEW,
+
+    // Audit
+    PERMISSIONS.AUDIT_VIEW_LOGIN_HISTORY,
+  ],
+};
+
+/**
+ * Permission Groups for easier UI display
+ */
+export const PERMISSION_GROUPS = {
+  'User Management': [
+    PERMISSIONS.USERS_VIEW,
+    PERMISSIONS.USERS_CREATE,
+    PERMISSIONS.USERS_UPDATE,
+    PERMISSIONS.USERS_DELETE,
+    PERMISSIONS.USERS_MANAGE_ROLES,
+    PERMISSIONS.USERS_IMPORT,
+    PERMISSIONS.USERS_EXPORT,
+  ],
+  'Society Management': [
+    PERMISSIONS.SOCIETY_VIEW,
+    PERMISSIONS.SOCIETY_CREATE,
+    PERMISSIONS.SOCIETY_UPDATE,
+    PERMISSIONS.SOCIETY_DELETE,
+    PERMISSIONS.SOCIETY_MANAGE_BUILDINGS,
+    PERMISSIONS.SOCIETY_MANAGE_UNITS,
+  ],
+  'Billing & Payments': [
+    PERMISSIONS.BILLING_VIEW_ALL,
+    PERMISSIONS.BILLING_VIEW_OWN,
+    PERMISSIONS.BILLING_CREATE,
+    PERMISSIONS.BILLING_UPDATE,
+    PERMISSIONS.BILLING_DELETE,
+    PERMISSIONS.BILLING_GENERATE,
+    PERMISSIONS.BILLING_APPROVE_PAYMENT,
+    PERMISSIONS.BILLING_VIEW_LEDGER,
+    PERMISSIONS.PAYMENT_MAKE,
+    PERMISSIONS.PAYMENT_VIEW_ALL,
+    PERMISSIONS.PAYMENT_VIEW_OWN,
+    PERMISSIONS.PAYMENT_REFUND,
+  ],
+  'Complaints': [
+    PERMISSIONS.COMPLAINTS_VIEW_ALL,
+    PERMISSIONS.COMPLAINTS_VIEW_OWN,
+    PERMISSIONS.COMPLAINTS_CREATE,
+    PERMISSIONS.COMPLAINTS_UPDATE,
+    PERMISSIONS.COMPLAINTS_DELETE,
+    PERMISSIONS.COMPLAINTS_ASSIGN,
+    PERMISSIONS.COMPLAINTS_RESOLVE,
+    PERMISSIONS.COMPLAINTS_VIEW_INTERNAL,
+  ],
+  'Visitors & Security': [
+    PERMISSIONS.VISITORS_VIEW,
+    PERMISSIONS.VISITORS_CREATE,
+    PERMISSIONS.VISITORS_CHECKOUT,
+    PERMISSIONS.VISITORS_PRE_APPROVE,
+    PERMISSIONS.VISITORS_MANAGE_ALL,
+    PERMISSIONS.DELIVERIES_VIEW,
+    PERMISSIONS.DELIVERIES_CREATE,
+    PERMISSIONS.DELIVERIES_UPDATE,
+  ],
+  'Announcements': [
+    PERMISSIONS.ANNOUNCEMENTS_VIEW,
+    PERMISSIONS.ANNOUNCEMENTS_CREATE,
+    PERMISSIONS.ANNOUNCEMENTS_UPDATE,
+    PERMISSIONS.ANNOUNCEMENTS_DELETE,
+    PERMISSIONS.ANNOUNCEMENTS_PUBLISH,
+  ],
+  'Vendors': [
+    PERMISSIONS.VENDORS_VIEW,
+    PERMISSIONS.VENDORS_CREATE,
+    PERMISSIONS.VENDORS_UPDATE,
+    PERMISSIONS.VENDORS_DELETE,
+    PERMISSIONS.VENDORS_MANAGE_CONTRACTS,
+    PERMISSIONS.VENDORS_RATE,
+  ],
+  'Expenses': [
+    PERMISSIONS.EXPENSES_VIEW,
+    PERMISSIONS.EXPENSES_CREATE,
+    PERMISSIONS.EXPENSES_UPDATE,
+    PERMISSIONS.EXPENSES_DELETE,
+    PERMISSIONS.EXPENSES_APPROVE,
+  ],
+  'Reports': [
+    PERMISSIONS.REPORTS_VIEW_FINANCIAL,
+    PERMISSIONS.REPORTS_VIEW_OPERATIONAL,
+    PERMISSIONS.REPORTS_VIEW_ANALYTICS,
+    PERMISSIONS.REPORTS_EXPORT,
+  ],
+  'Settings': [
+    PERMISSIONS.SETTINGS_VIEW,
+    PERMISSIONS.SETTINGS_UPDATE,
+    PERMISSIONS.SETTINGS_MANAGE_ROLES,
+    PERMISSIONS.SETTINGS_MANAGE_PERMISSIONS,
+  ],
+  'Audit': [
+    PERMISSIONS.AUDIT_VIEW_LOGS,
+    PERMISSIONS.AUDIT_VIEW_LOGIN_HISTORY,
+  ],
+} as const;
+
+/**
+ * Permission Descriptions
+ */
+export const PERMISSION_DESCRIPTIONS: Record<PermissionKey, string> = {
+  // Users
+  [PERMISSIONS.USERS_VIEW]: 'View user list and details',
+  [PERMISSIONS.USERS_CREATE]: 'Create new users',
+  [PERMISSIONS.USERS_UPDATE]: 'Update user information',
+  [PERMISSIONS.USERS_DELETE]: 'Delete users',
+  [PERMISSIONS.USERS_MANAGE_ROLES]: 'Assign and manage user roles',
+  [PERMISSIONS.USERS_IMPORT]: 'Import users from Excel/CSV',
+  [PERMISSIONS.USERS_EXPORT]: 'Export user data',
+
+  // Society
+  [PERMISSIONS.SOCIETY_VIEW]: 'View society information',
+  [PERMISSIONS.SOCIETY_CREATE]: 'Create new societies',
+  [PERMISSIONS.SOCIETY_UPDATE]: 'Update society information',
+  [PERMISSIONS.SOCIETY_DELETE]: 'Delete societies',
+  [PERMISSIONS.SOCIETY_MANAGE_BUILDINGS]: 'Manage buildings and wings',
+  [PERMISSIONS.SOCIETY_MANAGE_UNITS]: 'Manage units and occupancy',
+
+  // Billing
+  [PERMISSIONS.BILLING_VIEW_ALL]: 'View all bills in the society',
+  [PERMISSIONS.BILLING_VIEW_OWN]: 'View own bills only',
+  [PERMISSIONS.BILLING_CREATE]: 'Create bills manually',
+  [PERMISSIONS.BILLING_UPDATE]: 'Update bill details',
+  [PERMISSIONS.BILLING_DELETE]: 'Delete bills',
+  [PERMISSIONS.BILLING_GENERATE]: 'Generate bills automatically',
+  [PERMISSIONS.BILLING_APPROVE_PAYMENT]: 'Approve offline payments',
+  [PERMISSIONS.BILLING_VIEW_LEDGER]: 'View unit ledger',
+
+  // Payments
+  [PERMISSIONS.PAYMENT_MAKE]: 'Make payments for bills',
+  [PERMISSIONS.PAYMENT_VIEW_ALL]: 'View all payment transactions',
+  [PERMISSIONS.PAYMENT_VIEW_OWN]: 'View own payment history',
+  [PERMISSIONS.PAYMENT_REFUND]: 'Process refunds',
+
+  // Complaints
+  [PERMISSIONS.COMPLAINTS_VIEW_ALL]: 'View all complaints',
+  [PERMISSIONS.COMPLAINTS_VIEW_OWN]: 'View own complaints',
+  [PERMISSIONS.COMPLAINTS_CREATE]: 'Create new complaints',
+  [PERMISSIONS.COMPLAINTS_UPDATE]: 'Update complaint details',
+  [PERMISSIONS.COMPLAINTS_DELETE]: 'Delete complaints',
+  [PERMISSIONS.COMPLAINTS_ASSIGN]: 'Assign complaints to staff/vendors',
+  [PERMISSIONS.COMPLAINTS_RESOLVE]: 'Mark complaints as resolved',
+  [PERMISSIONS.COMPLAINTS_VIEW_INTERNAL]: 'View internal notes',
+
+  // Visitors
+  [PERMISSIONS.VISITORS_VIEW]: 'View visitor logs',
+  [PERMISSIONS.VISITORS_CREATE]: 'Log new visitor entries',
+  [PERMISSIONS.VISITORS_CHECKOUT]: 'Checkout visitors',
+  [PERMISSIONS.VISITORS_PRE_APPROVE]: 'Pre-approve expected visitors',
+  [PERMISSIONS.VISITORS_MANAGE_ALL]: 'Full visitor management',
+
+  // Deliveries
+  [PERMISSIONS.DELIVERIES_VIEW]: 'View delivery logs',
+  [PERMISSIONS.DELIVERIES_CREATE]: 'Log new deliveries',
+  [PERMISSIONS.DELIVERIES_UPDATE]: 'Update delivery status',
+
+  // Announcements
+  [PERMISSIONS.ANNOUNCEMENTS_VIEW]: 'View announcements',
+  [PERMISSIONS.ANNOUNCEMENTS_CREATE]: 'Create new announcements',
+  [PERMISSIONS.ANNOUNCEMENTS_UPDATE]: 'Update announcements',
+  [PERMISSIONS.ANNOUNCEMENTS_DELETE]: 'Delete announcements',
+  [PERMISSIONS.ANNOUNCEMENTS_PUBLISH]: 'Publish announcements',
+
+  // Vendors
+  [PERMISSIONS.VENDORS_VIEW]: 'View vendor list',
+  [PERMISSIONS.VENDORS_CREATE]: 'Add new vendors',
+  [PERMISSIONS.VENDORS_UPDATE]: 'Update vendor information',
+  [PERMISSIONS.VENDORS_DELETE]: 'Delete vendors',
+  [PERMISSIONS.VENDORS_MANAGE_CONTRACTS]: 'Manage vendor contracts',
+  [PERMISSIONS.VENDORS_RATE]: 'Rate vendors',
+
+  // Expenses
+  [PERMISSIONS.EXPENSES_VIEW]: 'View expenses',
+  [PERMISSIONS.EXPENSES_CREATE]: 'Create expenses',
+  [PERMISSIONS.EXPENSES_UPDATE]: 'Update expenses',
+  [PERMISSIONS.EXPENSES_DELETE]: 'Delete expenses',
+  [PERMISSIONS.EXPENSES_APPROVE]: 'Approve expenses',
+
+  // Reports
+  [PERMISSIONS.REPORTS_VIEW_FINANCIAL]: 'View financial reports',
+  [PERMISSIONS.REPORTS_VIEW_OPERATIONAL]: 'View operational reports',
+  [PERMISSIONS.REPORTS_VIEW_ANALYTICS]: 'View analytics dashboards',
+  [PERMISSIONS.REPORTS_EXPORT]: 'Export reports',
+
+  // Settings
+  [PERMISSIONS.SETTINGS_VIEW]: 'View system settings',
+  [PERMISSIONS.SETTINGS_UPDATE]: 'Update system settings',
+  [PERMISSIONS.SETTINGS_MANAGE_ROLES]: 'Manage custom roles',
+  [PERMISSIONS.SETTINGS_MANAGE_PERMISSIONS]: 'Manage role permissions',
+
+  // Audit
+  [PERMISSIONS.AUDIT_VIEW_LOGS]: 'View system audit logs',
+  [PERMISSIONS.AUDIT_VIEW_LOGIN_HISTORY]: 'View login history',
+};
